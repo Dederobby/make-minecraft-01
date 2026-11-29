@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skyhollow — an upside-down voxel sandbox</title>
+<link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+<canvas id="stage" aria-label="Skyhollow: floating voxel islands above an open sky, where gravity pulls everything upward"></canvas>
+
+<div id="hud" hidden>
+  <div id="crosshair"></div>
+  <div id="topbar">
+    <div class="brand">SKYHOLLOW</div>
+    <div id="clock"><span id="phase">Day</span><span id="daylabel">Day 1</span></div>
+    <div id="goal"><span id="shardcount">0</span><span class="slash">/</span><span id="shardgoal">10</span><span class="label">glowshards</span></div>
+  </div>
+  <div id="hearts" aria-label="health"></div>
+  <div id="target" hidden></div>
+  <div id="toast" hidden></div>
+  <div id="hint">LMB mine &middot; RMB build &middot; Space push off &middot; Shift brace &middot; E craft</div>
+  <div id="hotbar"></div>
+  <div id="flash"></div>
+</div>
+
+<section id="title" class="screen">
+  <div class="panel">
+    <p class="eyebrow">an upside-down voxel sandbox</p>
+    <h1>SKYHOLLOW</h1>
+    <p class="lede">The ground hangs above you.<br>Gravity pulls you up into the open sky.</p>
+    <p class="note">You walk the undersides of floating islands. The block above your head is the only thing holding you up — mine it and you fall. Break through the top of an island and the sky takes you.</p>
+    <div class="keys">
+      <span><b>WASD</b> walk</span>
+      <span><b>Mouse</b> look</span>
+      <span><b>Space</b> push off (down)</span>
+      <span><b>Shift</b> brace</span>
+      <span><b>LMB</b> mine</span>
+      <span><b>RMB</b> build</span>
+      <span><b>1–9</b> hotbar</span>
+      <span><b>E</b> pack &amp; crafting</span>
+    </div>
+    <p class="goal">Bring back <strong>10 glowshards</strong> from deep inside the islands.</p>
+    <button id="play" type="button">Enter the hollow</button>
+  </div>
+  <p class="credit">Skyhollow &middot; a small world with its own sky</p>
+</section>
+
+<section id="pause" class="screen" hidden>
+  <div class="panel small">
+    <p class="eyebrow">the hollow waits</p>
+    <h2>Paused</h2>
+    <p class="note">Click below to take hold of the world again.</p>
+    <button id="resume" type="button">Resume</button>
+  </div>
+</section>
+
+<section id="win" class="screen" hidden>
+  <div class="panel">
+    <p class="eyebrow">the hollow answers</p>
+    <h2>Ten shards, and the sky lights up.</h2>
+    <p class="note" id="winstats">You brought the glow back through the hanging islands.</p>
+    <button id="again" type="button">Fall again</button>
+  </div>
+</section>
+
+<section id="bag" class="screen" hidden>
+  <div class="panel wide">
+    <div class="bag-head">
+      <h2>Pack &amp; crafting</h2>
+      <button id="closebag" class="ghost" type="button">Close (E)</button>
+    </div>
+    <div class="bag-body">
+      <div>
+        <p class="eyebrow">what you carry</p>
+        <div id="packgrid"></div>
+        <p class="note">Click a block to put it in your hand. Number keys change the hotbar too.</p>
+      </div>
+      <div>
+        <p class="eyebrow">at the workbench</p>
+        <div id="recipes"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div id="loading">carving the hollow&hellip;</div>
+
+<script src="./src/config.js"></script>
+<script src="./src/noise.js"></script>
+<script src="./src/blocks.js"></script>
+<script src="./src/world.js"></script>
+<script src="./src/renderer.js"></script>
+<script src="./src/effects.js"></script>
+<script src="./src/audio.js"></script>
+<script src="./src/player.js"></script>
+<script src="./src/mobs.js"></script>
+<script src="./src/hud.js"></script>
+<script src="./src/shots.js"></script>
+<script src="./src/main.js"></script>
+</body>
+</html>
