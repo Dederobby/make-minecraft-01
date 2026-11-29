@@ -44,17 +44,32 @@
   out.groundedAfterMine = p.grounded;
   out.newCeiling = world.ceilingAbove(p.pos.x, p.pos.z, p.pos.y + 1.5);
 
-  // Snatcher contact should hurt.
+  // Snatcher contact should hurt. The body may still be rising toward the ceiling the mining opened,
+  // so wait for it to settle first: contact depends on the creature hanging at the same ceiling.
+  for (let i = 0; i < 20 && !p.grounded; i += 1) await sleep(100);
+  await sleep(120);
+
   const snatcher = g.mobs.list.find((m) => m.kind === 'snatcher');
   if (snatcher) {
     const healthBefore = p.health;
+    // The game re-anchors a snatcher to the ceiling above it every tick, so placing it mid-body
+    // leaves it hanging just out of the body box. Put it at that anchor, where it really lives.
+    const anchor = world.ceilingAbove(p.pos.x, p.pos.z, p.pos.y + 1.5);
     snatcher.x = p.pos.x;
     snatcher.z = p.pos.z;
-    snatcher.y = p.pos.y + 0.9;
+    snatcher.y = anchor >= 0 ? anchor - snatcher.size * 0.55 : p.pos.y + 0.9;
     snatcher.cool = 0;
     p.invuln = 0;
-    await sleep(400);
-    out.snatcher = { healthBefore, healthAfter: p.health, damaged: p.health < healthBefore };
+    // Sting range is thin and the body drifts, so sample a handful of ticks instead of one.
+    let ticks = 0;
+    for (; ticks < 8 && p.health >= healthBefore; ticks += 1) await sleep(100);
+    out.snatcher = {
+      healthBefore,
+      healthAfter: p.health,
+      damaged: p.health < healthBefore,
+      anchor,
+      ticks,
+    };
     p.health = 10;
   }
 
